@@ -38,7 +38,10 @@ function App() {
     setPhase('home')
   }
 
-  const handleSubmit = () => setPhase('results')
+  const handleSubmit = () => {
+    setPhase('results')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const handleAnswerChange = (questionId, answer) =>
     setUserAnswers(prev => ({ ...prev, [questionId]: answer }))
