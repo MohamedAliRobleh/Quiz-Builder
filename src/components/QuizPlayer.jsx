@@ -48,7 +48,7 @@ function QuizPlayer({ quiz, userAnswers, onAnswerChange, onSubmit, onCancel, tim
 
               <div className="radio-answers-group">
                 {question.choix.map((choix, choixIndex) => (
-                  <div key={choixIndex} className="answer-option">
+                  <label key={choixIndex} className="answer-option" htmlFor={`q${question.id}-${choixIndex}`}>
                     <input
                       id={`q${question.id}-${choixIndex}`}
                       type="radio"
@@ -57,11 +57,9 @@ function QuizPlayer({ quiz, userAnswers, onAnswerChange, onSubmit, onCancel, tim
                       checked={userAnswers[question.id] === choix}
                       onChange={() => onAnswerChange(question.id, choix)}
                     />
-                    <label htmlFor={`q${question.id}-${choixIndex}`}>
-                      <span className="letter">{LETTRES[choixIndex]}</span>
-                      <span className="text">{choix}</span>
-                    </label>
-                  </div>
+                    <span className="letter">{LETTRES[choixIndex]}</span>
+                    <span className="text">{choix}</span>
+                  </label>
                 ))}
               </div>
             </div>
